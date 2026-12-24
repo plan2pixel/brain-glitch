@@ -1,0 +1,17 @@
+{
+  "name": "brain-glitch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ten interactive optical illusions on an old TV, each with a knob to find where your brain stops being fooled. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

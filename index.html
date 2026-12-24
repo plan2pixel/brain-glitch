@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1a10" />
+    <title>Brain Glitch</title>
+    <meta name="description" content="Ten optical illusions on an old TV. Turn the knob to find where your brain stops being fooled." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="start" class="screen start">
+      <div class="tv small-tv"><div class="glass"><p class="logo">BRAIN<br />GLITCH</p></div></div>
+      <div class="intro">
+        <p class="sub">Ten channels of optical illusions. Watch each one, turn the knob to break the trick, then find out why your brain fell for it.</p>
+        <button type="button" id="btn-play" class="btn primary">Switch on</button>
+        <p class="note" id="start-note"></p>
+        <label class="calm"><input type="checkbox" id="calm" /> Calm mode: slower movement, no flicker</label>
+      </div>
+      <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+    </section>
+
+    <section id="game" class="screen game" hidden>
+      <div class="set">
+        <div class="tv"><div class="glass"><canvas id="cv" width="640" height="480" aria-label="Optical illusion"></canvas><div id="static" class="static" hidden></div><p id="osd" class="osd"></p></div></div>
+        <aside class="panel">
+          <header class="row">
+            <p class="ch" id="ch-name"></p>
+            <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+            <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+          </header>
+          <p class="try" id="ch-try"></p>
+          <div class="knob-row">
+            <span>weak</span>
+            <input id="knob" type="range" min="0" max="100" value="100" aria-label="Illusion strength" />
+            <span>strong</span>
+          </div>
+          <p class="knob-label" id="ch-knob"></p>
+          <div id="ask" class="ask">
+            <p>Did it fool you?</p>
+            <button type="button" class="btn" data-fooled="1">Yes, totally</button>
+            <button type="button" class="btn" data-fooled="0">Not really</button>
+          </div>
+          <div id="why" class="why" hidden>
+            <p class="why-t">Why it works</p>
+            <p id="ch-why"></p>
+          </div>
+          <div class="dial">
+            <button type="button" id="btn-prev" class="btn ghost" aria-label="Previous channel">◀ CH</button>
+            <span id="ch-num"></span>
+            <button type="button" id="btn-next" class="btn primary">Next channel ▶</button>
+          </div>
+        </aside>
+      </div>
+      <div id="pause" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <button type="button" id="btn-resume" class="btn primary">Back to the TV</button>
+          <button type="button" id="btn-restart" class="btn">Start from channel 1</button>
+          <button type="button" id="btn-end" class="btn ghost">End and see results</button>
+        </div>
+      </div>
+      <div id="done" class="overlay" hidden>
+        <div class="card">
+          <p class="kicker">End of broadcast</p>
+          <h2 id="d-title"></h2>
+          <p id="d-line" class="d-line"></p>
+          <ul id="d-list" class="d-list"></ul>
+          <button type="button" id="btn-again" class="btn primary">Watch again</button>
+          <button type="button" id="btn-home" class="btn ghost">Switch off</button>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
