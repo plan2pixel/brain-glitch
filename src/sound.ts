@@ -1,3 +1,4 @@
+import { hapticise } from "./fx";
 import { store } from "./store";
 
 // Small synthesised blips. Nothing plays until the player has tapped once.
@@ -43,3 +44,4 @@ export const sfx = {
     gn.gain.value = 0.05; src.buffer = buf; src.connect(gn).connect(ac.destination); src.start();
   },
 };
+hapticise(sfx as unknown as Record<string, unknown>);
